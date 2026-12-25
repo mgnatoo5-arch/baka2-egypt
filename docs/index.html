@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بكا ٢ — رفيقك في الصف الثاني البكالوريا المصرية</title>
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="بكا ٢" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F4F6FA;
+      --content: #EEF2F8;
+      --card: #FFFFFF;
+      --border: #DFE5EF;
+      --card-border: #DFE5EF;
+      --foreground: #0F172A;
+      --muted-foreground: #64748B;
+      --primary: #1D4ED8;
+      --primary-foreground: #FFFFFF;
+      --secondary: #E8EEF7;
+      --secondary-foreground: #0F172A;
+      --accent: #7C3AED;
+      --success: #059669;
+      --warning: #D97706;
+      --error: #DC2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0B1120;
+        --content: #19253F;
+        --card: #111A2E;
+        --border: #263554;
+        --card-border: #263554;
+        --foreground: #F1F5F9;
+        --muted-foreground: #94A3B8;
+        --primary: #3B82F6;
+        --primary-foreground: #FFFFFF;
+        --secondary: #1E293B;
+        --secondary-foreground: #F1F5F9;
+        --accent: #A78BFA;
+        --success: #10B981;
+        --warning: #F59E0B;
+        --error: #EF4444;
+      }
+    }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, Arial, sans-serif; font-size: 14px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; padding: 0; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="range"] { accent-color: var(--primary); }
+    @media (min-width: 640px) {
+      .phone-shell {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.25);
+        margin-top: 16px;
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div id="app" class="min-h-screen flex flex-col items-center">
+    <div class="phone-shell w-full max-w-md bg-[var(--background)] flex flex-col min-h-screen sm:min-h-[820px] sm:max-h-[92vh] relative">
+      <!-- Top App Bar -->
+      <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
+            ب٢
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-bold leading-tight truncate">بكا ٢ — البكالوريا المصرية</h1>
+            <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">الصف الثاني • 2026/2027</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-pomodoro" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium flex items-center gap-1 hover:opacity-90" title="مؤقت التركيز">
+            <span>⏱</span>
+            <span id="pomo-mini" class="tabular-nums">25:00</span>
+          </button>
+          <button id="btn-change-track" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)]">
+            المسار
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Screen -->
+      <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4 no-scrollbar"></main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="sticky bottom-0 z-30 bg-[var(--card)] border-t border-[var(--border)] px-1.5 py-1.5 grid grid-cols-5 gap-1">
+        <button data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition-colors">
+          <span class="text-base leading-none mb-1">🏠</span>
+          <span>الرئيسية</span>
+        </button>
+        <button data-tab="study" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition-colors">
+          <span class="text-base leading-none mb-1">📅</span>
+          <span>المذاكرة</span>
+        </button>
+        <button data-tab="backlog" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition-colors relative">
+          <span class="text-base leading-none mb-1">🔥</span>
+          <span>التراكمات</span>
+          <span id="backlog-badge" class="hidden absolute top-1 left-2 min-w-[16px] h-4 px-1 rounded-full bg-[var(--error)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center leading-none"></span>
+        </button>
+        <button data-tab="research" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition-colors">
+          <span class="text-base leading-none mb-1">🔬</span>
+          <span>البحث</span>
+        </button>
+        <button data-tab="guide" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition-colors">
+          <span class="text-base leading-none mb-1">📘</span>
+          <span>الدليل</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Track Picker Modal -->
+  <div id="track-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl p-5 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">اختار مسارك في تانية بكالوريا مصرية</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">التطبيق هيخصصلك المواد وخطة المذاكرة وحاسبة الـ 60% حسب مسارك الرسمي.</p>
+        </div>
+        <button id="btn-close-track" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--secondary)]">✕</button>
+      </div>
+      <div id="track-options" class="space-y-2.5"></div>
+      <div id="elective-section" class="space-y-2 pt-2 border-t border-[var(--border)]"></div>
+      <button id="btn-save-track" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-95">
+        حفظ وتحديث خطتي
+      </button>
+    </div>
+  </div>
+
+  <!-- Pomodoro Modal -->
+  <div id="pomo-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">مؤقت التركيز (بومودورو)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">ذاكر بتركيز تام وابعد الموبايل لحد ما الجلسة تخلص</p>
+        </div>
+        <button id="btn-close-pomo" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--secondary)]">✕</button>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <button data-pomo-mode="25" class="pomo-mode-btn px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium">مذاكرة 25 د</button>
+        <button data-pomo-mode="50" class="pomo-mode-btn px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium">عميق 50 د</button>
+        <button data-pomo-mode="5" class="pomo-mode-btn px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium">راحة 5 د</button>
+      </div>
+      <div class="bg-[var(--content)] border border-[var(--border)] rounded-2xl py-6 text-center space-y-2">
+        <div id="pomo-display" class="text-5xl font-bold tabular-nums tracking-wider">25:00</div>
+        <div id="pomo-status" class="text-xs text-[var(--muted-foreground)]">جاهز للبدء</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btn-pomo-toggle" class="py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">ابدأ الجلسة</button>
+        <button id="btn-pomo-reset" class="py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm font-medium">إعادة ضبط</button>
+      </div>
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+        <span>الجلسات المكتملة اليوم:</span>
+        <span id="pomo-sessions" class="font-bold text-[var(--foreground)] tabular-nums">0 جلسة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg whitespace-nowrap"></div>
+
+  <script>
+    // =========================================================================
+    // بيانات النظام الرسمي للصف الثاني البكالوريا المصرية (2026/2027)
+    // =========================================================================
+    const CORE_SUBJECTS = [
+      { id: 'arabic', name: 'اللغة العربية', short: 'عربي', icon: '📖', maxScore: 100, isCore: true },
+      { id: 'lang1', name: 'اللغة الأجنبية الأولى', short: 'لغة أولى', icon: '🌐', maxScore: 100, isCore: true },
+      { id: 'history', name: 'التاريخ المصري', short: 'تاريخ مصري', icon: '🏛️', maxScore: 100, isCore: true },
+    ];
+
+    const EXTRA_SUBJECTS = [
+      { id: 'finance', name: 'الثقافة المالية', note: 'خارج المجموع (أساسية)' },
+      { id: 'pe', name: 'التربية الرياضية', note: 'نشاط عملي خارج المجموع' },
+    ];
+
+    const TRACKS = {
+      medicine: {
+        id: 'medicine',
+        name: 'الطب وعلوم الحياة',
+        icon: '🩺',
+        grade3: 'الأحياء والكيمياء (مستوى متقدم)',
+        colleges: 'الطب، الصيدلة، الأسنان، العلاج الطبيعي، الطب البيطري، العلوم',
+        electives: [
+          { id: 'physics', name: 'الفيزياء', short: 'فيزياء', icon: '⚡', maxScore: 100 },
+          { id: 'math', name: 'الرياضيات', short: 'رياضيات', icon: '📐', maxScore: 100 },
+        ],
+        note: 'اختيارك بين الفيزياء أو الرياضيات لا يمنعك من أي كلية داخل المسار.',
+      },
+      engineering: {
+        id: 'engineering',
+        name: 'الهندسة وعلوم الحاسب',
+        icon: '💻',
+        grade3: 'الرياضيات والفيزياء (مستوى متقدم)',
+        colleges: 'الهندسة، الحاسبات والذكاء الاصطناعي، التخطيط العمراني، الفنون التطبيقية',
+        electives: [
+          { id: 'programming', name: 'البرمجة والذكاء الاصطناعي', short: 'برمجة وAI', icon: '🤖', maxScore: 100 },
+          { id: 'chemistry', name: 'الكيمياء', short: 'كيمياء', icon: '🧪', maxScore: 100 },
+        ],
+        note: 'المشروع البحثي لمادة البرمجة والذكاء الاصطناعي عليه 15 درجة على 6 مراحل.',
+      },
+      business: {
+        id: 'business',
+        name: 'الأعمال',
+        icon: '📊',
+        grade3: 'الاقتصاد (مستوى متقدم) والرياضيات',
+        colleges: 'التجارة، الاقتصاد والعلوم السياسية، الحقوق، الإعلام، السياحة والفنادق',
+        electives: [
+          { id: 'accounting', name: 'المحاسبة', short: 'محاسبة', icon: '🧮', maxScore: 100 },
+          { id: 'management', name: 'إدارة الأعمال', short: 'إدارة أعمال', icon: '💼', maxScore: 100 },
+        ],
+        note: 'المسار يركز على المهارات العملية الحديثة المرتبطة بسوق العمل.',
+      },
+      arts: {
+        id: 'arts',
+        name: 'الآداب والفنون',
+        icon: '🎨',
+        grade3: 'الجغرافيا (مستوى متقدم) والإحصاء',
+        colleges: 'الآداب، الألسن، الحقوق، الإعلام، الفنون الجميلة، التربية',
+        electives: [
+          { id: 'lang2', name: 'اللغة الأجنبية الثانية', short: 'لغة ثانية', icon: '🗣️', maxScore: 100 },
+          { id: 'psychology', name: 'علم النفس', short: 'علم نفس', icon: '🧠', maxScore: 100 },
+        ],
+        note: 'تنبيه مهم: لو ناوي كلية الألسن لازم تختار اللغة الأجنبية الثانية في تانية!',
+      },
+    };
+
+    const ASSESSMENT_WEIGHTS = [
+      { key: 'project', label: 'المشروع البحثي', max: 15 },
+      { key: 'weekly', label: 'التقييم الأسبوعي', max: 20 },
+      { key: 'homework', label: 'الأداء المنزلي والحصة', max: 15 },
+      { key: 'behavior', label: 'السلوك والمواظبة', max: 10 },
+      { key: 'month1', label: 'التقييم الشهري الأول', max: 20 },
+      { key: 'month2', label: 'التقييم الشهري الثاني', max: 20 },
+    ];
+
+    const RESEARCH_PHASES = [
+      { id: 1, title: 'التهيئة وإعداد الخطة', dates: '15 نوفمبر – 10 ديسمبر 2026', deliverable: 'المشكلة، السؤال البحثي الرئيسي، والمنهجية.' },
+      { id: 2, title: 'جمع المادة العلمية', dates: '13 – 31 ديسمبر 2026', deliverable: 'مصادر موثوقة وبيانات متحقَّق منها.' },
+      { id: 3, title: 'التغذية الراجعة والتطبيق', dates: '1 – 15 يناير 2027', deliverable: 'مراجعة المعلم وتطبيق التعديلات وتوثيقها.' },
+      { id: 4, title: 'التحليل والنتائج', dates: '16 يناير – 15 فبراير 2027', deliverable: 'تحليل الأدلة، استنتاجات، وتوصيات عملية.' },
+      { id: 5, title: 'المنتج النهائي', dates: '16 فبراير – 15 مارس 2027', deliverable: 'التقرير النهائي الموثّق (3000–5000 كلمة) + العرض.' },
+      { id: 6, title: 'العرض التقديمي والمناقشة', dates: '16 – 31 مارس 2027', deliverable: 'تقديم 15 شريحة، مناقشة المعلم، وتقييم ذاتي.' },
+    ];
+
+    const REPORT_SECTIONS = [
+      { id: 'cover', title: '1. الغلاف والملخص', targetWords: 200, tip: 'العنوان، أسماء أعضاء الفريق، السؤال البحثي، وملخص موجز للبحث.' },
+      { id: 'intro', title: '2. المقدمة والمشكلة', targetWords: 450, tip: 'السياق ولماذا هذه المشكلة تستحق الدراسة في واقعنا.' },
+      { id: 'questions', title: '3. الأسئلة والأهداف', targetWords: 250, tip: 'سؤال رئيسي محدد + أسئلة فرعية + 2–4 أهداف قابلة للقياس.' },
+      { id: 'lit', title: '4. المادة العلمية والمراجع', targetWords: 900, tip: 'خلفية علمية من مصادر موثّقة (العنوان، الجهة، التاريخ، الرابط).' },
+      { id: 'method', title: '5. المنهج والإجراءات', targetWords: 450, tip: 'وصفي أو وثائقي أو مسحي؟ العينة، الأداة، وحدود الدراسة.' },
+      { id: 'results', title: '6. النتائج', targetWords: 600, tip: 'جداول، رسوم بيانية، ووصف موضوعي بدون تحيز.' },
+      { id: 'discussion', title: '7. المناقشة', targetWords: 550, tip: 'ربط النتائج بالسؤال البحثي والمصادر وحدود الدراسة.' },
+      { id: 'conclusion', title: '8. الاستنتاج والتوصيات', targetWords: 350, tip: 'إجابة مباشرة على السؤال وتوصيات قابلة للتنفيذ.' },
+      { id: 'appendix', title: '9. الملاحق والإفصاح', targetWords: 250, tip: 'نموذج الاستبيان، سجل مساهمات كل طالب، وإفصاح استخدام الذكاء الاصطناعي.' },
+    ];
+
+    const DEFENSE_QUESTIONS = [
+      'إيه دور كل عضو في الفريق بالتحديد، ومساهمتك الفردية كانت إيه؟',
+      'ليه اخترتوا المنهج ده (وصفي/وثائقي/استبيان) ومش غيره؟',
+      'إزاي اتأكدتوا إن المصادر اللي اعتمدتوا عليها موثوقة ومش كلام عام؟',
+      'إيه أقوى دليل في بحثكم بيدعم الاستنتاج النهائي؟',
+      'استخدمتوا الذكاء الاصطناعي إزاي؟ وإزاي اتحققتوا من كلامه؟',
+      'لو هتعيدوا البحث تاني، إيه الحاجة اللي كنتوا هتعدلوها؟',
+    ];
+
+    const SLIDE_GUIDE = [
+      'شريحة 1–2: الغلاف، عنوان البحث، وأسماء الفريق والأدوار',
+      'شريحة 3–4: مشكلة البحث وأهميتها والسياق',
+      'شريحة 5–6: السؤال الرئيسي، الأسئلة الفرعية، والأهداف',
+      'شريحة 7–8: المنهجية وأهم المصادر الموثّقة',
+      'شريحة 9–11: أبرز النتائج الحقيقية (رسوم بيانية وجداول)',
+      'شريحة 12–13: الاستنتاج والتوصيات وحدود الدراسة',
+      'شريحة 14–15: المراجع وإفصاح أدوات الذكاء الاصطناعي + شكرًا',
+    ];
+
+    const DAYS_AR = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+    // =========================================================================
+    // إدارة الحالة والحفظ المحلي (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'baka2_eg_bac_state_v1';
+
+    const MCQ_BANK = [
+      { id: 'mcq_ar_1', subjectId: 'arabic', unit: 'النحو', prompt: 'في جملة: «إنَّ الطلابَ المجتهدين قادرون على تحقيق أهدافهم»، ما إعراب كلمة «قادرون»؟', options: ['خبر إنَّ مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم', 'نعت مرفوع وعلامة رفعه الواو', 'اسم إنَّ منصوب بالياء', 'حال منصوبة بالياء'], correctIndex: 0, explanation: '«الطلابَ» اسم إنَّ، و«المجتهدين» نعت، و«قادرون» خبر إنَّ مرفوع بالواو.' },
+      { id: 'mcq_ar_2', subjectId: 'arabic', unit: 'البلاغة', prompt: 'ما نوع الصورة البيانية في: «العلمُ نورٌ يضيء طريق الأمم»؟', options: ['تشبيه بليغ', 'استعارة مكنية', 'كناية عن موصوف', 'مجاز مرسل'], correctIndex: 0, explanation: 'اجتمع المشبه والمشبه به فقط بدون أداة أو وجه شبه.' },
+      { id: 'mcq_en_1', subjectId: 'lang1', unit: 'Grammar', prompt: 'By the time the May exams start, we ______ all the required weekly assessments.', options: ['will have completed', 'have completed', 'were completing', 'completed'], correctIndex: 0, explanation: 'مع By the time + مضارع بسيط نستخدم المستقبل التام will have + P.P.' },
+      { id: 'mcq_en_2', subjectId: 'lang1', unit: 'Vocabulary', prompt: 'Which word best replaces "verify" in: "Students must verify AI-generated facts"?', options: ['Confirm', 'Ignore', 'Duplicate', 'Conceal'], correctIndex: 0, explanation: 'verify تعني التحقق من صحة المعلومة، ومرادفها confirm.' },
+      { id: 'mcq_hi_1', subjectId: 'history', unit: 'تحليل الوثائق', prompt: 'أي خطوة هي الأدق للتمييز بين «الحقيقة» و«الرأي» داخل وثيقة تاريخية؟', options: ['مقارنة الوثيقة بمصادر أولية أخرى وملاحظة لغة الكاتب وموقعه', 'الاعتماد على طول الوثيقة وتاريخ طباعتها', 'قبولها لأنها على موقع مشهور', 'قراءة العنوان فقط'], correctIndex: 0, explanation: 'التحقق يتطلب مقارنة متعددة وفحص خلفية الكاتب وسياق الوثيقة.' },
+      { id: 'mcq_hi_2', subjectId: 'history', unit: 'المنهجية', prompt: 'أي مما يلي يُصنَّف «مصدرًا أوليًا» لدراسة حدث تاريخي مصري؟', options: ['نص خطاب رسمي أو معاهدة صدرت وقت وقوع الحدث', 'مقال تحليلي كُتب بعد الحدث بـ 50 عامًا', 'ملخص طالب للامتحان', 'منشور بدون مرجع'], correctIndex: 0, explanation: 'المصدر الأولي يعاصر الحدث وقت وقوعه.' },
+      { id: 'mcq_pr_1', subjectId: 'programming', unit: 'الخوارزميات', prompt: 'إذا كان score = 62، والشرط (score >= 60) اطبع "مؤهل" وإلا "غير مؤهل"، ما الناتج؟', options: ['مؤهل', 'غير مؤهل', 'خطأ برمجي', 'لا يطبع شيئًا'], correctIndex: 0, explanation: '62 أكبر من أو يساوي 60، لذا يتحقق الشرط.' },
+      { id: 'mcq_pr_2', subjectId: 'programming', unit: 'أخلاقيات AI', prompt: 'ما السبب الأهم للإفصاح عن استخدام أدوات الذكاء الاصطناعي في المشروع البحثي؟', options: ['ضمان الأمانة العلمية وإثبات تحقق الطالب من المصادر', 'تقليل عدد كلمات التقرير', 'إلغاء مراجعة المعلم', 'السماح بالنسخ المباشر'], correctIndex: 0, explanation: 'الذكاء الاصطناعي مساعد فقط ويجب الإفصاح عنه وتوثيق التحقق.' },
+      { id: 'mcq_ph_1', subjectId: 'physics', unit: 'الطاقة والحركة', prompt: 'إذا زادت سرعة جسم متحرك للضعف مع ثبات كتلته، ماذا يحدث لطاقة حركته؟', options: ['تزداد إلى أربعة أمثالها', 'تزداد للضعف', 'تظل ثابتة', 'تقل للنصف'], correctIndex: 0, explanation: 'KE = ½mv² وتتناسب مع مربع السرعة.' },
+      { id: 'mcq_ma_1', subjectId: 'math', unit: 'الجبر والدوال', prompt: 'إذا كانت f(x) = 3x - 5، فما قيمة f(4)؟', options: ['7', '12', '17', '2'], correctIndex: 0, explanation: '3(4) - 5 = 12 - 5 = 7.' },
+      { id: 'mcq_ch_1', subjectId: 'chemistry', unit: 'المحاليل', prompt: 'الرقم الهيدروجيني (pH) لمحلول متعادل عند 25°C يساوي:', options: ['7', '1', '14', '0'], correctIndex: 0, explanation: 'المتعادل = 7؛ أقل من 7 حمضي، أكبر من 7 قاعدي.' },
+      { id: 'mcq_ac_1', subjectId: 'accounting', unit: 'المعادلة المحاسبية', prompt: 'المعادلة المحاسبية الأساسية هي:', options: ['الأصول = الالتزامات + حقوق الملكية', 'الإيرادات = الأصول - المصروفات', 'حقوق الملكية = الأصول + الالتزامات', 'الالتزامات = الأصول + حقوق الملكية'], correctIndex: 0, explanation: 'الموارد (الأصول) = تمويل الغير + تمويل الملاك.' },
+      { id: 'mcq_mg_1', subjectId: 'management', unit: 'وظائف الإدارة', prompt: 'أي وظيفة إدارية تقارن الأداء الفعلي بالخطة وتصحّح الانحرافات؟', options: ['الرقابة', 'التخطيط', 'التنظيم', 'التوجيه'], correctIndex: 0, explanation: 'الرقابة تقيس الإنجاز وتكتشف الفجوات.' },
+      { id: 'mcq_ps_1', subjectId: 'psychology', unit: 'التعلم والذاكرة', prompt: 'ما الاستراتيجية الأكثر فاعلية لتقليل النسيان عند لمّ التراكمات؟', options: ['التكرار المتباعد والاسترجاع النشط', 'القراءة المتواصلة ليلة الامتحان فقط', 'التظليل بالألوان بدون حل', 'المذاكرة مع الهاتف'], correctIndex: 0, explanation: 'اختبار نفسك وتباعد المراجعة يرسّخان المعلومة.' },
+      { id: 'mcq_l2_1', subjectId: 'lang2', unit: 'قواعد المسار', prompt: 'ما أهمية اختيار اللغة الأجنبية الثانية في مسار الآداب والفنون؟', options: ['شرط أساسي للالتحاق بكلية الألسن', 'لا تؤثر في أي كلية', 'بديل عن اللغة العربية', 'عملي فقط بدون امتحان'], correctIndex: 0, explanation: 'أوضحت الوزارة أن اللغة الثانية شرط للألسن.' },
+    ];
+
+    const ESSAY_BANK = [
+      { id: 'es_ar_1', subjectId: 'arabic', unit: 'التحليل والتعبير', maxMarks: 5, prompt: 'اشرح في 4–5 أسطر كيف تحمي القراءة الناقدة الطالب من المعلومات المضللة على الإنترنت.', rubric: ['تعريف القراءة الناقدة (التمييز بين الرأي والدليل).', 'مثال عملي من المذاكرة أو المصادر الرقمية.', 'سلامة اللغة والنحو والترقيم.'], modelAnswer: 'تُدرّب القراءة الناقدة الطالب على فحص مصدر المعلومة ومقارنتها بكتاب الوزارة والمراجع المعتمدة بدل قبولها فورًا، مما يمكّنه من التمييز بين الحقيقة العلمية والرأي الشخصي ويحميه من الأخطاء المضللة.' },
+      { id: 'es_en_1', subjectId: 'lang1', unit: 'Analytical Writing', maxMarks: 5, prompt: 'Write 4–5 sentences explaining two advantages of continuous weekly assessments over one final exam.', rubric: ['Clear topic sentence.', 'Two specific advantages (lower stress, early feedback).', 'Correct grammar and linking words.'], modelAnswer: 'Continuous weekly assessments reduce exam stress because progress is built step by step instead of risking everything in one day. Moreover, regular tasks provide early feedback so students fix weaknesses before the May attempt.' },
+      { id: 'es_hi_1', subjectId: 'history', unit: 'الاستنتاج التاريخي', maxMarks: 5, prompt: 'فسّر لماذا يؤدي التغيّر الاقتصادي والاجتماعي إلى تحوّلات في مسار الأحداث التاريخية المصرية.', rubric: ['العلاقة السببية بين الاقتصاد والقرار السياسي.', 'مثال تاريخي أو منهجي.', 'تنظيم الفكرة بوضوح.'], modelAnswer: 'تغيّر مصادر الدخل وأوضاع الفئات الاجتماعية يخلق مطالب إدارية وتعليمية جديدة تدفع الدولة لتطوير المؤسسات والقوانين، وهو ما ظهر بوضوح في مراحل التحديث بمصر الحديثة.' },
+      { id: 'es_pr_1', subjectId: 'programming', unit: 'المشروع البحثي', maxMarks: 5, prompt: 'اذكر خطوات تصميم استبيان بحثي موثوق مع مراعاة الخصوصية والحياد.', rubric: ['موافقة المعلم وتحديد الهدف والعينة.', 'الخصوصية (بدون أسماء أو هواتف).', 'أسئلة محايدة بمقياس 1–5 وتجربة أولية.'], modelAnswer: 'نأخذ موافقة المعلم ونوضّح أن المشاركة اختيارية وسرية دون بيانات شخصية، ثم نصوغ أسئلة محايدة بمقياس 1 إلى 5 ونجربها على عينة صغيرة قبل التوزيع والتحليل.' },
+      { id: 'es_ph_1', subjectId: 'physics', unit: 'التفسير العلمي', maxMarks: 5, prompt: 'فسّر تحولات الطاقة أثناء السقوط الحر لجسم مع إهمال مقاومة الهواء.', rubric: ['قانون حفظ الطاقة الميكانيكية.', 'تحول طاقة الوضع إلى حركة.', 'الحالة عند القمة وعند الأرض.'], modelAnswer: 'عند أعلى نقطة تكون طاقة الوضع عظمى والحركة صفرًا، وأثناء السقوط تتحول طاقة الوضع تدريجيًا إلى طاقة حركة مع ثبات مجموعهما حتى لحظة ملامسة الأرض.' },
+      { id: 'es_ma_1', subjectId: 'math', unit: 'حل المشكلات', maxMarks: 5, prompt: 'طالب أمامه 10 ساعات تراكمات ويريد توزيعها على 4 أيام + مراجعة تقييم ساعة ونصف. وضّح خطة التوزيع المتوازن.', rubric: ['صياغة المجموع الكلي بوضوح.', 'تقسيم الساعات بعدالة على الأيام الأربعة.', 'التحقق من المجموع.'], modelAnswer: 'إجمالي المهام = 10 + 1.5 = 11.5 ساعة، وبالتوزيع المتساوي على 4 أيام يكون نصيب كل يوم ≈ 2.88 ساعة (حوالي ساعتين و53 دقيقة) بدون ضغط زائد على يوم واحد.' },
+      { id: 'es_ch_1', subjectId: 'chemistry', unit: 'التحليل والتطبيق', maxMarks: 5, prompt: 'فرّق بين المحلول الحمضي والقاعدي والمتعادل على مقياس pH مع مثال لكل نوع.', rubric: ['نطاق pH الصحيح لكل نوع.', 'مثال يومي صحيح لكل حالة.'], modelAnswer: 'الحمضي pH أقل من 7 (عصير الليمون)، المتعادل يساوي 7 (الماء النقي)، والقاعدي أكبر من 7 (محلول الصابون).' },
+      { id: 'es_ac_1', subjectId: 'accounting', unit: 'التطبيق المحاسبي', maxMarks: 5, prompt: 'بدأت منشأة برأس مال 100,000 نقدًا ثم اشترت أجهزة بـ 30,000 على الحساب. وضّح الأثر على المعادلة المحاسبية.', rubric: ['أثر العملية الأولى.', 'أثر العملية الثانية.', 'توازن المعادلة (130,000 = 30,000 + 100,000).'], modelAnswer: 'الأصول (نقدية 100,000 + أجهزة 30,000) = 130,000، وفي المقابل الالتزامات (دائنون 30,000) + حقوق الملكية (رأس المال 100,000) = 130,000.' },
+      { id: 'es_mg_1', subjectId: 'management', unit: 'دراسة حالة', maxMarks: 5, prompt: 'اقترح خطة من 3 خطوات إدارية لإعادة فريق المشروع البحثي للالتزام بالجدول الزمني.', rubric: ['توظيف التخطيط والتنظيم والرقابة.', 'مسؤولية واضحة لكل عضو.'], modelAnswer: '1) إعادة التخطيط وتقسيم المتأخر لمهام يومية، 2) توزيع كل مهمة على عضو محدد، 3) رقابة ومتابعة كل 48 ساعة مع المعلم.' },
+      { id: 'es_ps_1', subjectId: 'psychology', unit: 'مهارات المذاكرة', maxMarks: 5, prompt: 'فسّر الفرق بين «التعرّف» أثناء القراءة و«الاسترجاع النشط» في الامتحان واقترح علاجًا عمليًا.', rubric: ['توضيح سبب وهم المعرفة.', 'استراتيجية علاج عملية.'], modelAnswer: 'القراءة المتكررة تنمّي التعرّف السطحي فقط، بينما الامتحان يطلب الاسترجاع النشط من الذاكرة؛ والعلاج هو التسميع الكتابي وحل أسئلة متنوعة على فترات متباعدة.' },
+      { id: 'es_l2_1', subjectId: 'lang2', unit: 'التواصل الكتابي', maxMarks: 5, prompt: 'اكتب خطتك الأسبوعية لتطوير مهارات اللغة الأجنبية الثانية الأربع.', rubric: ['تغطية الاستماع والقراءة والمفردات والكتابة.', 'توزيع واقعي.'], modelAnswer: '20 دقيقة يوميًا: يومان للمفردات في جمل، يومان لقراءة نص وحل MCQ، يوم للاستماع، ويوم لكتابة فقرة مقالية ومراجعتها مع المعلم.' },
+    ];
+
+    function defaultAssessments() {
+      return { project: 12, weekly: 14, homework: 11, behavior: 9, month1: 14, month2: 0 };
+    }
+
+    function buildStarterTasks(trackId, electiveId) {
+      const elec = TRACKS[trackId].electives.find(e => e.id === electiveId) || TRACKS[trackId].electives[0];
+      return [
+        { id: 't1', day: 'السبت', subjectId: 'arabic', title: 'مراجعة درس نحو + حل 10 أسئلة اختيار من متعدد', type: 'mcq', mins: 45, done: false },
+        { id: 't2', day: 'السبت', subjectId: elec.id, title: `تطبيق عملي على وحدة ${elec.short} (أسئلة مقالية)`, type: 'essay', mins: 60, done: false },
+        { id: 't3', day: 'الأحد', subjectId: 'lang1', title: 'حفظ كلمات الوحدة + قطعة فهم وتدريب ترجمة', type: 'mcq', mins: 45, done: true },
+        { id: 't4', day: 'الأحد', subjectId: 'history', title: 'تلخيص محور من التاريخ المصري + سؤال مقالي تحليلي', type: 'essay', mins: 50, done: false },
+        { id: 't5', day: 'الاثنين', subjectId: elec.id, title: `حل تقييم أسبوعي سابق في ${elec.short}`, type: 'assessment', mins: 40, done: false },
+        { id: 't6', day: 'الثلاثاء', subjectId: 'arabic', title: 'نصوص متحررة + كتابة فقرة مقالية بالمعايير الجديدة', type: 'essay', mins: 55, done: false },
+        { id: 't7', day: 'الأربعاء', subjectId: 'lang1', title: 'جرامر الوحدة + حل نموذج 50% مقالي و50% MCQ', type: 'mcq', mins: 50, done: false },
+        { id: 't8', day: 'الخميس', subjectId: 'history', title: 'خريطة ذهنية للأحداث الرئيسية + أسئلة استنتاج', type: 'essay', mins: 45, done: false },
+        { id: 't9', day: 'الجمعة', subjectId: 'arabic', title: 'مراجعة أخطاء الأسبوع وتقفيل التقييمات الأسبوعية', type: 'assessment', mins: 60, done: false },
+      ];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            studySection: 'plan',
+            practiceSubject: 'all',
+            practiceMode: 'mixed',
+            mcqAnswers: {},
+            essayDrafts: {},
+            revealedEssays: {},
+            essayScores: {},
+            ...parsed,
+          };
+        }
+      } catch (e) {}
+      const trackId = 'engineering';
+      const electiveId = 'programming';
+      return {
+        tab: 'home',
+        trackId,
+        electiveId,
+        studySection: 'plan',
+        practiceSubject: 'all',
+        practiceMode: 'mixed',
+        mcqAnswers: {},
+        essayDrafts: {},
+        revealedEssays: {},
+        essayScores: {},
+        studyDay: 'السبت',
+        studyFilter: 'all',
+        tasks: buildStarterTasks(trackId, electiveId),
+        backlog: [
+          { id: 'b1', subjectId: 'arabic', lesson: 'النصوص المتحررة (الوحدة الأولى)', hours: 1.5, priority: 'high', done: false },
+          { id: 'b2', subjectId: 'history', lesson: 'تحليل وثائق الفصل الثاني — التاريخ المصري', hours: 2, priority: 'medium', done: false },
+          { id: 'b3', subjectId: 'programming', lesson: 'أساسيات الخوارزميات ومراجعة التقييم الأسبوعي', hours: 2, priority: 'high', done: false },
+        ],
+        backlogDays: 5,
+        backlogHoursPerDay: 2.5,
+        backlogPlan: [],
+        researchTab: 'phases',
+        researchPhasesDone: [1],
+        researchQuestion: 'ما مستوى وعي طلاب مدرستنا بمخاطر الاعتماد على إجابات الذكاء الاصطناعي دون تحقق؟',
+        researchTeam: [
+          { id: 'm1', name: 'الطالب 1 (قائد الفريق)', role: 'التنسيق، التقرير النهائي، وضبط المراجع' },
+          { id: 'm2', name: 'الطالب 2', role: 'البحث في التطور التقني وحدود القدرات' },
+          { id: 'm3', name: 'الطالب 3', role: 'تحليل التطبيقات في الصحة والتعليم والنقل' },
+          { id: 'm4', name: 'الطالب 4', role: 'التحيز، الخصوصية، والشفافية والأخلاقيات' },
+          { id: 'm5', name: 'الطالب 5', role: 'التشريعات والمبادئ + إعداد شرائح العرض' },
+        ],
+        reportWordCounts: {
+          cover: 180, intro: 400, questions: 220, lit: 450, method: 0, results: 0, discussion: 0, conclusion: 0, appendix: 0,
+        },
+        aiLog: [
+          { id: 'ai1', tool: 'أداة ذكاء اصطناعي', purpose: 'اقتراح كلمات بحث وتنظيم محاور التقرير', verified: 'تمت مقارنة المصادر يدويًا بمواقع رسمية' },
+        ],
+        guideTab: 'assessments',
+        selectedSubjectId: 'arabic',
+        assessments: {
+          arabic: { project: 12, weekly: 14, homework: 12, behavior: 9, month1: 15, month2: 0 },
+          lang1: { project: 11, weekly: 12, homework: 10, behavior: 8, month1: 13, month2: 0 },
+          history: { project: 10, weekly: 11, homework: 9, behavior: 9, month1: 12, month2: 0 },
+          programming: { project: 14, weekly: 16, homework: 13, behavior: 10, month1: 17, month2: 0 },
+          chemistry: defaultAssessments(),
+          physics: defaultAssessments(),
+          math: defaultAssessments(),
+          accounting: defaultAssessments(),
+          management: defaultAssessments(),
+          lang2: defaultAssessments(),
+          psychology: defaultAssessments(),
+        },
+        scoreSim: { arabic: 88, lang1: 86, history: 84, elective: 92 },
+        pomoSessions: 2,
+      };
+    }
+
+    let state = loadState();
+    let draftTrackId = state.trackId;
+    let draftElectiveId = state.electiveId;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getActiveSubjects() {
+      const track = TRACKS[state.trackId];
+      const elec = track.electives.find(e => e.id === state.electiveId) || track.electives[0];
+      return [...CORE_SUBJECTS, { ...elec, isCore: false }];
+    }
+
+    function getSubjectById(id) {
+      const all = getActiveSubjects();
+      return all.find(s => s.id === id) || all[all.length - 1];
+    }
+
+    function getAssessmentTotal(subId) {
+      const data = state.assessments[subId] || defaultAssessments();
+      return ASSESSMENT_WEIGHTS.reduce((sum, w) => sum + (Number(data[w.key]) || 0), 0);
+    }
+
+    function getDaysUntilMayExam() {
+      const now = new Date();
+      const target = new Date('2027-05-15T09:00:00');
+      const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      return Math.max(0, diff);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // مؤقت بومودورو
+    // =========================================================================
+    let pomoTotal = 25 * 60;
+    let pomoRemaining = 25 * 60;
+    let pomoInterval = null;
+    let pomoRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function syncPomoUI() {
+      const str = formatTime(pomoRemaining);
+      document.getElementById('pomo-mini').textContent = str;
+      document.getElementById('pomo-display').textContent = str;
+      document.getElementById('btn-pomo-toggle').textContent = pomoRunning ? 'إيقاف مؤقت' : 'ابدأ الجلسة';
+      document.getElementById('pomo-status').textContent = pomoRunning ? 'جارٍ التركيز… ممنوع تفتح سوشيال ميديا!' : (pomoRemaining === 0 ? 'مبروك! خلصت الجلسة بنجاح 🎉' : 'جاهز للبدء');
+      document.getElementById('pomo-sessions').textContent = `${state.pomoSessions} جلسة`;
+    }
+
+    function togglePomo() {
+      if (pomoRunning) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+      } else {
+        if (pomoRemaining === 0) pomoRemaining = pomoTotal;
+        pomoRunning = true;
+        pomoInterval = setInterval(() => {
+          pomoRemaining--;
+          if (pomoRemaining <= 0) {
+            pomoRemaining = 0;
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            if (pomoTotal >= 25 * 60) {
+              state.pomoSessions++;
+              saveState();
+            }
+            showToast('أحسنت! انتهت جلسة التركيز 🎉');
+          }
+          syncPomoUI();
+        }, 1000);
+      }
+      syncPomoUI();
+    }
+
+    // =========================================================================
+    // مولد خطة لم التراكمات التلقائي
+    // =========================================================================
+    function generateBacklogPlan() {
+      const pending = state.backlog
+        .filter(b => !b.done)
+        .sort((a, b) => {
+          const score = { high: 0, medium: 1, low: 2 };
+          return (score[a.priority] - score[b.priority]) || (b.hours - a.hours);
+        });
+      if (pending.length === 0) {
+        state.backlogPlan = [];
+        saveState();
+        showToast('ممتاز! مفيش تراكمات متبقية حاليًا');
+        render();
+        return;
+      }
+      const days = Math.max(1, Number(state.backlogDays) || 5);
+      const cap = Math.max(0.5, Number(state.backlogHoursPerDay) || 2);
+      const plan = Array.from({ length: days }, (_, idx) => ({
+        dayNumber: idx + 1,
+        label: idx === 0 ? 'اليوم الأول (النهاردة)' : idx === 1 ? 'اليوم الثاني (بكرة)' : `اليوم ${idx + 1}`,
+        usedHours: 0,
+        items: [],
+      }));
+
+      pending.forEach(item => {
+        // اختر أول يوم فيه مساحة، ولو مفيش اختر أقل يوم ضغطًا
+        let target = plan.find(d => d.usedHours + item.hours <= cap + 0.01);
+        if (!target) {
+          target = plan.reduce((min, d) => (d.usedHours < min.usedHours ? d : min), plan[0]);
+        }
+        target.items.push({ id: item.id, subjectId: item.subjectId, lesson: item.lesson, hours: item.hours, priority: item.priority });
+        target.usedHours = Math.round((target.usedHours + item.hours) * 10) / 10;
+      });
+
+      state.backlogPlan = plan.filter(d => d.items.length > 0);
+      saveState();
+      showToast('تم توزيع التراكمات على خطة واقعية!');
+      render();
+    }
+
+    // =========================================================================
+    // دوال مساعدة للرسم
+    // =========================================================================
+    function priorityBadge(p) {
+      if (p === 'high') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">أولوية عالية</span>`;
+      if (p === 'medium') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)]">متوسطة</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--success)]/15 text-[var(--success)]">عادية</span>`;
+    }
+
+    function taskTypeBadge(t) {
+      if (t === 'mcq') return `<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--primary)]/15 text-[var(--primary)]">50% MCQ</span>`;
+      if (t === 'essay') return `<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--accent)]/15 text-[var(--accent)]">50% مقالي</span>`;
+      return `<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--success)]/15 text-[var(--success)]">تقييم الـ60%</span>`;
+    }
+
+    function progressBar(pct, toneVar = '--primary') {
+      const clamped = Math.max(0, Math.min(100, pct));
+      return `
+        <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-300" style="width:${clamped}%; background:var(${toneVar});"></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // الشاشة 1: الرئيسية
+    // =========================================================================
+    function renderHome() {
+      const track = TRACKS[state.trackId];
+      const subjects = getActiveSubjects();
+      const elec = subjects[3];
+      const daysLeft = getDaysUntilMayExam();
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const totalTasks = state.tasks.length;
+      const studyPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      const pendingBacklog = state.backlog.filter(b => !b.done);
+      const pendingBacklogHours = Math.round(pendingBacklog.reduce((s, b) => s + Number(b.hours), 0) * 10) / 10;
+      const researchPct = Math.round((state.researchPhasesDone.length / RESEARCH_PHASES.length) * 100);
+      const safeSubjectsCount = subjects.filter(s => getAssessmentTotal(s.id) >= 60).length;
+      const todayTasks = state.tasks.filter(t => t.day === state.studyDay).slice(0, 3);
+
+      return `
+        <!-- Hero Track Card -->
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-medium mb-2">
+                <span>${track.icon}</span>
+                <span>مسار ${track.name}</span>
+              </div>
+              <h2 class="text-base font-bold leading-snug">أهلاً يا بطل تانية بكالوريا 👋</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">تخصصك الحالي: <span class="font-semibold text-[var(--foreground)]">${elec.name}</span> • المجموع: 400 من 600</p>
+            </div>
+            <div class="text-center px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] shrink-0">
+              <div class="text-lg font-bold tabular-nums text-[var(--primary)] leading-none">${daysLeft}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">يوم لمايو*</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-center">
+            <div class="p-2 rounded-xl bg-[var(--content)]">
+              <div class="text-sm font-bold tabular-nums">${studyPct}%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">خطة الأسبوع</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[var(--content)]">
+              <div class="text-sm font-bold tabular-nums ${safeSubjectsCount < 4 ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">${safeSubjectsCount}/4</div>
+              <div class="text-xs text-[var(--muted-foreground)]">مواد ≥ 60%</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[var(--content)]">
+              <div class="text-sm font-bold tabular-nums">${researchPct}%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">المشروع</div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">* موعد الفرصة الأولى الرسمي في شهر مايو (راجع جدول مدرستك للتاريخ النهائي بالأيام).</p>
+        </section>
+
+        <!-- Urgent 60% Assessment Gate Alert -->
+        ${safeSubjectsCount < 4 ? `
+          <section class="rounded-2xl bg-[var(--warning)]/10 border border-[var(--warning)]/40 p-3.5 flex items-start gap-2.5">
+            <span class="text-lg leading-none mt-0.5">⚠️</span>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <h3 class="text-xs font-bold">تذكير شرط الـ 60% لدخول امتحان الفرصة الأولى</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                في البكالوريا المصرية لازم تنجز 60% على الأقل من التقييمات الأسبوعية والشهرية في كل مادة عشان تدخل امتحان مايو المجاني.
+              </p>
+              <button data-goto="guide" class="text-xs font-bold text-[var(--primary)] hover:underline">افتح حاسبة الـ 60% الآن ←</button>
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Quick Actions -->
+        <section class="grid grid-cols-2 gap-2.5">
+          <button data-goto="backlog" class="text-right rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 hover:border-[var(--primary)] transition-colors space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-lg">🔥</span>
+              <span class="text-xs font-bold tabular-nums text-[var(--error)]">${pendingBacklog.length} درس</span>
+            </div>
+            <div class="text-xs font-bold">لمّ التراكمات</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${pendingBacklogHours} ساعة متبقية</div>
+          </button>
+          <button data-goto="research" class="text-right rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 hover:border-[var(--primary)] transition-colors space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-lg">🔬</span>
+              <span class="text-xs font-bold tabular-nums text-[var(--primary)]">15 درجة</span>
+            </div>
+            <div class="text-xs font-bold">المشروع البحثي</div>
+            <div class="text-xs text-[var(--muted-foreground)]">6 مراحل وتقرير 3000+</div>
+          </button>
+        </section>
+
+        <!-- 50/50 Exam Practice Banner -->
+        <button data-open-practice="1" class="w-full text-right rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/40 p-3.5 hover:opacity-95 transition-opacity space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">📝 بنك التدريب 50% MCQ + 50% مقالي</span>
+            <span class="text-xs font-bold text-[var(--accent)]">ابدأ ←</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            أسئلة اختيار من متعدد بتصحيح فوري + أسئلة مقالية بنموذج إجابة وعناصر تصحيح (Rubric) لكل مواد مسارك.
+          </p>
+        </button>
+
+        <!-- Subjects Snapshot -->
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">موادك الـ 4 المضافة للمجموع</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">400 درجة</span>
+          </div>
+          <div class="space-y-2.5">
+            ${subjects.map(s => {
+              const score = getAssessmentTotal(s.id);
+              const ok = score >= 60;
+              return `
+                <button data-open-subject="${s.id}" class="w-full text-right space-y-1.5 p-2 rounded-xl hover:bg-[var(--content)] transition-colors">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium flex items-center gap-1.5">
+                      <span>${s.icon}</span>
+                      <span>${s.name}</span>
+                      ${!s.isCore ? `<span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)]">تخصص</span>` : ''}
+                    </span>
+                    <span class="tabular-nums font-bold ${ok ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${score}% ${ok ? '✓' : ''}</span>
+                  </div>
+                  ${progressBar(score, ok ? '--success' : '--warning')}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-1.5">
+            ${EXTRA_SUBJECTS.map(ex => `<span class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${ex.name} • ${ex.note}</span>`).join('')}
+          </div>
+        </section>
+
+        <!-- Today's Study Tasks Preview -->
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">مهام مذاكرة ${state.studyDay}</h3>
+            <button data-goto="study" class="text-xs font-medium text-[var(--primary)]">عرض الأسبوع</button>
+          </div>
+          <div class="space-y-2">
+            ${todayTasks.length ? todayTasks.map(t => {
+              const s = getSubjectById(t.subjectId);
+              return `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+                  <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <div class="text-xs font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${t.title}</div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-xs text-[var(--muted-foreground)]">${s.icon} ${s.short} • ${t.mins} د</span>
+                      ${taskTypeBadge(t.type)}
+                    </div>
+                  </div>
+                </label>
+              `;
+            }).join('') : `<p class="text-xs text-[var(--muted-foreground)]">مفيش مهام لليوم ده، تقدر تضيف مهام من تبويب المذاكرة.</p>`}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // الشاشة 2: خطة المذاكرة الأسبوعية (50% مقالي + 50% اختيار من متعدد)
+    // =========================================================================
+    function renderPractice() {
+      const subjects = getActiveSubjects();
+      const allowedIds = new Set(subjects.map(s => s.id));
+      const mcqs = MCQ_BANK.filter(q => allowedIds.has(q.subjectId) && (state.practiceSubject === 'all' || q.subjectId === state.practiceSubject));
+      const essays = ESSAY_BANK.filter(q => allowedIds.has(q.subjectId) && (state.practiceSubject === 'all' || q.subjectId === state.practiceSubject));
+
+      const mcqAnswered = mcqs.filter(q => state.mcqAnswers[q.id] !== undefined).length;
+      const mcqCorrect = mcqs.filter(q => state.mcqAnswers[q.id] === q.correctIndex).length;
+      const essayGraded = essays.filter(q => state.essayScores[q.id] !== undefined).length;
+      const essayPts = essays.reduce((s, q) => s + (Number(state.essayScores[q.id]) || 0), 0);
+      const essayMax = essays.reduce((s, q) => s + q.maxMarks, 0);
+
+      const mcqPct = mcqs.length ? Math.round((mcqCorrect / mcqs.length) * 100) : 0;
+      const essayPct = essayMax ? Math.round((essayPts / essayMax) * 100) : 0;
+      const totalPct = Math.round((mcqPct + essayPct) / 2);
+
+      return `
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">تدريب مواصفة 50% MCQ + 50% مقالي</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">نماذج تدريبية مخصصة لمواد مسارك في تانية بكالوريا مصرية</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-bold tabular-nums shrink-0">${totalPct}%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">50% اختيار من متعدد</div>
+              <div class="text-sm font-bold tabular-nums text-[var(--primary)]">${mcqCorrect} / ${mcqs.length}</div>
+              ${progressBar(mcqPct, '--primary')}
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">50% مقالي تحليلي</div>
+              <div class="text-sm font-bold tabular-nums text-[var(--accent)]">${essayPts} / ${essayMax}</div>
+              ${progressBar(essayPct, '--accent')}
+            </div>
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button data-prac-sub="all" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border ${state.practiceSubject === 'all' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">كل مواد المسار</button>
+            ${subjects.map(s => `
+              <button data-prac-sub="${s.id}" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border ${state.practiceSubject === s.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${s.icon} ${s.short}</button>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[
+              { id: 'mixed', label: 'الكل (50/50)' },
+              { id: 'mcq', label: `MCQ (${mcqAnswered}/${mcqs.length})` },
+              { id: 'essay', label: `مقالي (${essayGraded}/${essays.length})` },
+            ].map(m => `
+              <button data-prac-mode="${m.id}" class="py-1.5 rounded-xl text-xs font-medium border ${state.practiceMode === m.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${m.label}</button>
+            `).join('')}
+          </div>
+        </section>
+
+        ${(state.practiceMode === 'mixed' || state.practiceMode === 'mcq') ? `
+          <div class="text-xs font-bold px-1">أولًا: أسئلة الاختيار من متعدد (50%)</div>
+          <section class="space-y-2.5">
+            ${mcqs.map((q, idx) => {
+              const s = getSubjectById(q.subjectId);
+              const picked = state.mcqAnswers[q.id];
+              const answered = picked !== undefined;
+              return `
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-[var(--primary)]">${s.icon} ${s.short} • ${q.unit}</span>
+                    <span class="text-[var(--muted-foreground)]">سؤال ${idx + 1}</span>
+                  </div>
+                  <div class="text-xs font-semibold leading-relaxed">${q.prompt}</div>
+                  <div class="space-y-1.5">
+                    ${q.options.map((opt, optIdx) => {
+                      const isPicked = picked === optIdx;
+                      const isRight = q.correctIndex === optIdx;
+                      let cls = 'bg-[var(--content)] border-[var(--border)]';
+                      let prefix = '';
+                      if (answered && isRight) { cls = 'bg-[var(--success)]/15 border-[var(--success)]'; prefix = '✓ '; }
+                      else if (answered && isPicked && !isRight) { cls = 'bg-[var(--error)]/15 border-[var(--error)]'; prefix = '✗ '; }
+                      return `<button data-pick-mcq="${q.id}" data-opt-idx="${optIdx}" class="w-full text-right p-2.5 rounded-xl border text-xs leading-relaxed ${cls}">${prefix}${opt}</button>`;
+                    }).join('')}
+                  </div>
+                  ${answered ? `
+                    <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs space-y-0.5">
+                      <div class="font-bold ${picked === q.correctIndex ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${picked === q.correctIndex ? 'إجابة صحيحة! أحسنت 👏' : 'راجع الشرح:'}</div>
+                      <div class="text-[var(--muted-foreground)] leading-relaxed">${q.explanation}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </section>
+        ` : ''}
+
+        ${(state.practiceMode === 'mixed' || state.practiceMode === 'essay') ? `
+          <div class="text-xs font-bold px-1">ثانيًا: الأسئلة المقالية التحليلية (50%)</div>
+          <section class="space-y-2.5">
+            ${essays.map((q, idx) => {
+              const s = getSubjectById(q.subjectId);
+              const revealed = !!state.revealedEssays[q.id];
+              const score = state.essayScores[q.id];
+              const draft = state.essayDrafts[q.id] || '';
+              return `
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-[var(--accent)]">${s.icon} ${s.short} • ${q.unit}</span>
+                    <span class="text-[var(--muted-foreground)]">مقالي ${idx + 1} (${q.maxMarks} د)</span>
+                  </div>
+                  <div class="text-xs font-semibold leading-relaxed">${q.prompt}</div>
+                  <textarea data-essay-draft="${q.id}" rows="3" placeholder="اكتب إجابتك هنا بأسلوبك قبل عرض الإجابة النموذجية..." class="w-full p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed">${draft}</textarea>
+                  <button data-toggle-essay="${q.id}" class="w-full py-2 rounded-xl bg-[var(--accent)] text-[var(--primary-foreground)] text-xs font-bold">
+                    ${revealed ? 'إخفاء نموذج الإجابة والتصحيح' : 'اعرض الإجابة النموذجية وقيّم نفسك'}
+                  </button>
+                  ${revealed ? `
+                    <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs space-y-2">
+                      <div>
+                        <div class="font-bold mb-0.5">نموذج الإجابة الاسترشادي:</div>
+                        <div class="text-[var(--muted-foreground)] leading-relaxed">${q.modelAnswer}</div>
+                      </div>
+                      <div>
+                        <div class="font-bold mb-0.5">عناصر التصحيح (Rubric):</div>
+                        <ul class="space-y-0.5 text-[var(--muted-foreground)]">
+                          ${q.rubric.map(r => `<li>• ${r}</li>`).join('')}
+                        </ul>
+                      </div>
+                      <div class="space-y-1">
+                        <div class="font-bold">قيّم إجابتك من ${q.maxMarks}:</div>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${Array.from({ length: q.maxMarks + 1 }, (_, n) => `
+                            <button data-grade-essay="${q.id}" data-grade-val="${n}" class="w-8 h-8 rounded-lg border text-xs font-bold tabular-nums ${score === n ? 'bg-[var(--accent)] text-[var(--primary-foreground)] border-[var(--accent)]' : 'bg-[var(--card)] border-[var(--border)]'}">${n}</button>
+                          `).join('')}
+                        </div>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </section>
+        ` : ''}
+      `;
+    }
+
+    function renderStudy() {
+      const switcher = `
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-1.5 grid grid-cols-2 gap-1.5">
+          <button data-study-sec="plan" class="py-2 rounded-xl text-xs font-bold border ${state.studySection !== 'practice' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">📅 خطة الأسبوع</button>
+          <button data-study-sec="practice" class="py-2 rounded-xl text-xs font-bold border ${state.studySection === 'practice' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">📝 تدريب 50% / 50%</button>
+        </div>
+      `;
+      if (state.studySection === 'practice') {
+        return switcher + renderPractice();
+      }
+
+      const subjects = getActiveSubjects();
+      const filtered = state.tasks.filter(t => {
+        const dayOk = state.studyDay === 'الكل' || t.day === state.studyDay;
+        const typeOk = state.studyFilter === 'all' || t.type === state.studyFilter;
+        return dayOk && typeOk;
+      });
+      const totalDone = state.tasks.filter(t => t.done).length;
+      const pct = state.tasks.length ? Math.round((totalDone / state.tasks.length) * 100) : 0;
+
+      return `
+        ${switcher}
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold">خطة مذاكرة الأسبوع</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">متوازنة لنظام الامتحان الجديد: 50% اختيار من متعدد + 50% مقالي</p>
+            </div>
+            <span class="text-sm font-bold tabular-nums text-[var(--primary)]">${pct}%</span>
+          </div>
+          ${progressBar(pct)}
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${['الكل', ...DAYS_AR].map(d => `
+              <button data-set-day="${d}" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border transition-colors ${state.studyDay === d ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]'}">${d}</button>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+              { id: 'all', label: 'الكل' },
+              { id: 'mcq', label: 'اختيار من متعدد (50%)' },
+              { id: 'essay', label: 'مقالي تحليلي (50%)' },
+              { id: 'assessment', label: 'تقييمات الـ60%' },
+            ].map(f => `
+              <button data-set-sfilter="${f.id}" class="px-2.5 py-1 rounded-lg text-xs font-medium border ${state.studyFilter === f.id ? 'bg-[var(--secondary)] border-[var(--primary)] text-[var(--foreground)]' : 'bg-transparent border-[var(--border)] text-[var(--muted-foreground)]'}">${f.label}</button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Add New Task -->
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <h3 class="text-xs font-bold">+ أضف مهمة مذاكرة جديدة</h3>
+          <input id="new-task-title" type="text" placeholder="مثال: حل نموذج استرشادي تاريخ مصري..." class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+          <div class="grid grid-cols-3 gap-2">
+            <select id="new-task-subject" class="px-2 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+              ${subjects.map(s => `<option value="${s.id}">${s.short}</option>`).join('')}
+            </select>
+            <select id="new-task-day" class="px-2 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+              ${DAYS_AR.map(d => `<option value="${d}" ${d === (state.studyDay === 'الكل' ? 'السبت' : state.studyDay) ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+            <select id="new-task-type" class="px-2 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+              <option value="mcq">MCQ</option>
+              <option value="essay">مقالي</option>
+              <option value="assessment">تقييم</option>
+            </select>
+          </div>
+          <button id="btn-add-task" class="w-full py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">إضافة إلى الخطة</button>
+        </section>
+
+        <!-- Tasks List -->
+        <section class="space-y-2">
+          ${filtered.length ? filtered.map(t => {
+            const s = getSubjectById(t.subjectId);
+            return `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex items-start gap-2.5">
+                <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0 cursor-pointer" />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <div class="text-xs font-medium leading-relaxed ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${t.title}</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs text-[var(--muted-foreground)]">${t.day} • ${s.icon} ${s.short} • ${t.mins} د</span>
+                    ${taskTypeBadge(t.type)}
+                  </div>
+                </div>
+                <button data-del-task="${t.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1" title="حذف">🗑</button>
+              </div>
+            `;
+          }).join('') : `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">
+              مفيش مهام مطابقة للفلتر ده. جرّب تغيّر اليوم أو أضف مهمة جديدة!
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // الشاشة 3: لمّ التراكمات التلقائي
+    // =========================================================================
+    function renderBacklog() {
+      const subjects = getActiveSubjects();
+      const pending = state.backlog.filter(b => !b.done);
+      const done = state.backlog.filter(b => b.done);
+      const totalHours = Math.round(pending.reduce((s, b) => s + Number(b.hours), 0) * 10) / 10;
+
+      return `
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">مخطط لمّ التراكمات الذكي 🔥</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">سجّل الدروس اللي فاتتك والتطبيق هيوزعهالك على الأيام بدون ضغط.</p>
+            </div>
+            <div class="px-2.5 py-1.5 rounded-xl bg-[var(--error)]/10 text-[var(--error)] text-center shrink-0">
+              <div class="text-sm font-bold tabular-nums">${pending.length}</div>
+              <div class="text-xs">متراكم</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-[var(--border)]">
+            <label class="text-xs space-y-1">
+              <span class="text-[var(--muted-foreground)]">عايز تلمهم في كام يوم؟</span>
+              <input id="backlog-days" type="number" min="1" max="30" value="${state.backlogDays}" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold tabular-nums" />
+            </label>
+            <label class="text-xs space-y-1">
+              <span class="text-[var(--muted-foreground)]">ساعات متاحة يوميًا؟</span>
+              <input id="backlog-hours" type="number" min="0.5" max="10" step="0.5" value="${state.backlogHoursPerDay}" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold tabular-nums" />
+            </label>
+          </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>إجمالي ساعات التراكمات المتبقية: <strong class="text-[var(--foreground)] tabular-nums">${totalHours} ساعة</strong></span>
+          </div>
+          <button id="btn-gen-backlog" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-95">
+            ⚡ وزّعلي خطة لمّ التراكمات تلقائيًا
+          </button>
+        </section>
+
+        <!-- Generated Rescue Schedule -->
+        ${state.backlogPlan.length ? `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--primary)]/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--primary)]">جدول الإنقاذ المقترح</h3>
+              <button id="btn-clear-bplan" class="text-xs text-[var(--muted-foreground)] hover:underline">مسح الجدول</button>
+            </div>
+            <div class="space-y-2.5">
+              ${state.backlogPlan.map(day => `
+                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold">${day.label}</span>
+                    <span class="text-[var(--muted-foreground)] tabular-nums">${day.usedHours} ساعة</span>
+                  </div>
+                  <div class="space-y-1.5">
+                    ${day.items.map(it => {
+                      const s = getSubjectById(it.subjectId);
+                      const orig = state.backlog.find(b => b.id === it.id);
+                      const isDone = orig ? orig.done : false;
+                      return `
+                        <label class="flex items-center gap-2 text-xs cursor-pointer">
+                          <input type="checkbox" data-toggle-backlog="${it.id}" ${isDone ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)] shrink-0" />
+                          <span class="flex-1 min-w-0 truncate ${isDone ? 'line-through text-[var(--muted-foreground)]' : ''}">${s.icon} ${it.lesson}</span>
+                          <span class="text-[var(--muted-foreground)] tabular-nums shrink-0">${it.hours} س</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Add Backlog Form -->
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <h3 class="text-xs font-bold">+ أضف درس متراكم</h3>
+          <input id="new-bl-lesson" type="text" placeholder="اسم الدرس أو الفصل اللي فاتك..." class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+          <div class="grid grid-cols-3 gap-2">
+            <select id="new-bl-subject" class="px-2 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+              ${subjects.map(s => `<option value="${s.id}">${s.short}</option>`).join('')}
+            </select>
+            <input id="new-bl-hours" type="number" min="0.5" max="8" step="0.5" value="1.5" placeholder="ساعات" class="px-2 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs tabular-nums" />
+            <select id="new-bl-priority" class="px-2 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+              <option value="high">أولوية عالية</option>
+              <option value="medium" selected>متوسطة</option>
+              <option value="low">عادية</option>
+            </select>
+          </div>
+          <button id="btn-add-bl" class="w-full py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-bold">إضافة لقائمة التراكمات</button>
+        </section>
+
+        <!-- Backlog List -->
+        <section class="space-y-2">
+          <h3 class="text-xs font-bold text-[var(--muted-foreground)] px-1">كل الدروس المتراكمة (${pending.length} متبقي • ${done.length} تم إنجازه)</h3>
+          ${state.backlog.length ? state.backlog.map(b => {
+            const s = getSubjectById(b.subjectId);
+            return `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex items-start gap-2.5">
+                <input type="checkbox" data-toggle-backlog="${b.id}" ${b.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0 cursor-pointer" />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <div class="text-xs font-medium ${b.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${b.lesson}</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs text-[var(--muted-foreground)]">${s.icon} ${s.short} • ${b.hours} ساعة</span>
+                    ${priorityBadge(b.priority)}
+                  </div>
+                </div>
+                <button data-del-backlog="${b.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1">🗑</button>
+              </div>
+            `;
+          }).join('') : `<p class="text-xs text-[var(--muted-foreground)] text-center py-4">أنت ماشي على الجدول — مفيش أي تراكمات! 💪</p>`}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // الشاشة 4: المشروع البحثي للصف الثاني البكالوريا المصرية (15 درجة)
+    // =========================================================================
+    function renderResearch() {
+      const doneCount = state.researchPhasesDone.length;
+      const totalWords = REPORT_SECTIONS.reduce((sum, sec) => sum + (Number(state.reportWordCounts[sec.id]) || 0), 0);
+      const wordOk = totalWords >= 3000 && totalWords <= 5000;
+
+      const tabs = [
+        { id: 'phases', label: 'الـ 6 مراحل' },
+        { id: 'report', label: 'هيكل التقرير' },
+        { id: 'team', label: 'الفريق والعرض' },
+        { id: 'rules', label: 'القواعد والـ AI' },
+      ];
+
+      let body = '';
+      if (state.researchTab === 'phases') {
+        body = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <div class="text-xs font-bold">سؤال فريقك البحثي الرئيسي</div>
+            <textarea id="research-q-input" rows="2" class="w-full p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed">${state.researchQuestion}</textarea>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs space-y-1">
+              <div class="font-bold text-[var(--error)]">✗ سؤال ضعيف / واسع:</div>
+              <div class="text-[var(--muted-foreground)]">«هل الذكاء الاصطناعي مفيد؟» — غير قابل للقياس ومفيش عينة أو حدود.</div>
+              <div class="font-bold text-[var(--success)] pt-1">✓ سؤال قوي ومحدد:</div>
+              <div class="text-[var(--muted-foreground)]">«ما مستوى وعي طلاب مدرستنا بمخاطر الاعتماد على إجابات أدوات الذكاء الاصطناعي دون تحقق؟»</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            ${RESEARCH_PHASES.map(ph => {
+              const checked = state.researchPhasesDone.includes(ph.id);
+              return `
+                <label class="block rounded-2xl bg-[var(--card)] border ${checked ? 'border-[var(--success)]/50' : 'border-[var(--border)]'} p-3.5 cursor-pointer">
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" data-toggle-phase="${ph.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--success)] shrink-0" />
+                    <div class="flex-1 min-w-0 space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">المرحلة ${ph.id}: ${ph.title}</span>
+                      </div>
+                      <div class="text-xs text-[var(--primary)] font-medium">${ph.dates}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">التسليم: ${ph.deliverable}</div>
+                    </div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.researchTab === 'report') {
+        body = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">عداد كلمات التقرير (المطلوب: 3000–5000 كلمة)</span>
+              <span class="text-sm font-bold tabular-nums ${wordOk ? 'text-[var(--success)]' : totalWords > 5000 ? 'text-[var(--error)]' : 'text-[var(--warning)]'}">${totalWords} كلمة</span>
+            </div>
+            ${progressBar((totalWords / 3500) * 100, wordOk ? '--success' : totalWords > 5000 ? '--error' : '--warning')}
+            <p class="text-xs text-[var(--muted-foreground)]">
+              ${totalWords < 3000 ? `لسه محتاج حوالي ${3000 - totalWords} كلمة للوصول للحد الأدنى.` : totalWords <= 5000 ? 'ممتاز! عدد الكلمات داخل النطاق الرسمي (3000–5000).' : 'انتبه: عدّيت الحد الأقصى (5000 كلمة)، اختصر الكلام المكرر.'}
+            </p>
+          </div>
+          <div class="space-y-2">
+            ${REPORT_SECTIONS.map(sec => {
+              const val = state.reportWordCounts[sec.id] || 0;
+              return `
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold">${sec.title}</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <input type="number" min="0" max="2000" step="50" data-word-sec="${sec.id}" value="${val}" class="w-20 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-center font-bold tabular-nums" />
+                      <span class="text-xs text-[var(--muted-foreground)]">/ ${sec.targetWords}</span>
+                    </div>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${sec.tip}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.researchTab === 'team') {
+        body = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <h3 class="text-xs font-bold">توزيع أدوار الفريق (4–5 طلاب)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">الشغل الجماعي مش 5 أبحاث لازقين في بعض — كل طالب ليه محور يكمل السؤال الرئيسي.</p>
+            <div class="space-y-2">
+              ${state.researchTeam.map(m => `
+                <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="text-xs font-bold">${m.name}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${m.role}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <h3 class="text-xs font-bold">خريطة شرائح العرض (PowerPoint — ~15 شريحة)</h3>
+            <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)]">
+              ${SLIDE_GUIDE.map(item => `<li class="flex items-start gap-2"><span class="text-[var(--primary)] font-bold">•</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <h3 class="text-xs font-bold">أسئلة المناقشة المتوقعة من المعلم</h3>
+            <ul class="space-y-2 text-xs">
+              ${DEFENSE_QUESTIONS.map((q, i) => `
+                <li class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                  <span class="font-bold text-[var(--primary)]">${i + 1}. </span>${q}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="rounded-2xl bg-[var(--success)]/10 border border-[var(--success)]/40 p-4 space-y-2">
+            <h3 class="text-xs font-bold text-[var(--success)]">✓ الاستخدام المسموح للذكاء الاصطناعي</h3>
+            <ul class="space-y-1 text-xs text-[var(--foreground)]">
+              <li>• شرح مفهوم صعب وتبسيطه ليك.</li>
+              <li>• اقتراح كلمات بحث ومصادر أولية (وتتحقق منها بنفسك).</li>
+              <li>• تنظيم أفكار التقرير أو مراجعة الأخطاء اللغوية.</li>
+              <li>• <strong>شرط أساسي:</strong> الإفصاح في الملاحق عن الأداة والغرض وإزاي اتأكدت من النتيجة.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[var(--error)]/10 border border-[var(--error)]/40 p-4 space-y-2">
+            <h3 class="text-xs font-bold text-[var(--error)]">✗ ممنوعات تضيع درجاتك</h3>
+            <ul class="space-y-1 text-xs text-[var(--foreground)]">
+              <li>• نسخ تقرير متولّد بالذكاء الاصطناعي ونسبه لنفسك.</li>
+              <li>• اختلاق مصادر أو أرقام استبيانات مش حقيقية.</li>
+              <li>• إدخال بيانات شخصية للطلاب (أسماء/تليفونات) داخل أدوات AI.</li>
+              <li>• تأجيل المشروع لآخر أسبوع قبل 31 مارس 2027.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <h3 class="text-xs font-bold">سجل الإفصاح عن استخدام AI (للملاحق)</h3>
+            ${state.aiLog.map(entry => `
+              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs space-y-0.5">
+                <div class="font-bold">${entry.tool}</div>
+                <div class="text-[var(--muted-foreground)]">الغرض: ${entry.purpose}</div>
+                <div class="text-[var(--muted-foreground)]">التحقق: ${entry.verified}</div>
+              </div>
+            `).join('')}
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+              <input id="ai-tool" type="text" placeholder="اسم الأداة (مثلاً: Gemini)" class="w-full px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs" />
+              <input id="ai-purpose" type="text" placeholder="استخدمتها في إيه؟" class="w-full px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs" />
+              <input id="ai-verify" type="text" placeholder="إزاي اتأكدت من صحة المعلومة؟" class="w-full px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs" />
+              <button id="btn-add-ai" class="w-full py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">حفظ في سجل الإفصاح</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1.5 text-xs">
+            <h3 class="font-bold">📦 تجهيز ملف التسليم (ZIP)</h3>
+            <p class="text-[var(--muted-foreground)]">• ملفات الأجزاء الفردية لكل عضو (Word/PDF)</p>
+            <p class="text-[var(--muted-foreground)]">• التقرير المجمّع (3000–5000 كلمة) + المراجع + سجل AI</p>
+            <p class="text-[var(--muted-foreground)]">• عرض PowerPoint (~15 شريحة) + الموقع الإلكتروني لو طلبته المدرسة</p>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">دليل المشروع البحثي • تانية بكالوريا</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">15 درجة • 6 مراحل (15 نوفمبر 2026 ← 31 مارس 2027)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-bold tabular-nums shrink-0">${doneCount}/6</span>
+          </div>
+          ${progressBar((doneCount / 6) * 100)}
+          <div class="grid grid-cols-4 gap-1">
+            ${tabs.map(t => `
+              <button data-research-tab="${t.id}" class="py-1.5 px-1 rounded-xl text-xs font-medium border transition-colors ${state.researchTab === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]'}">${t.label}</button>
+            `).join('')}
+          </div>
+        </section>
+        ${body}
+      `;
+    }
+
+    // =========================================================================
+    // الشاشة 5: دليل ثانية بكالوريا + حاسبة شرط الـ 60% + حاسبة الـ 400 درجة
+    // =========================================================================
+    function renderGuide() {
+      const subjects = getActiveSubjects();
+      const track = TRACKS[state.trackId];
+      const activeSubId = subjects.some(s => s.id === state.selectedSubjectId) ? state.selectedSubjectId : subjects[0].id;
+      const subData = state.assessments[activeSubId] || defaultAssessments();
+      const subTotal = getAssessmentTotal(activeSubId);
+      const subOk = subTotal >= 60;
+      const simTotal = Number(state.scoreSim.arabic) + Number(state.scoreSim.lang1) + Number(state.scoreSim.history) + Number(state.scoreSim.elective);
+
+      let content = '';
+      if (state.guideTab === 'assessments') {
+        content = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div>
+              <h3 class="text-sm font-bold">حاسبة شرط الـ 60% لدخول امتحان الفرصة الأولى</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">وزن التقييمات الرسمية = 100 درجة لكل مادة. لازم تحقق 60% على الأقل!</p>
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${subjects.map(s => {
+                const sc = getAssessmentTotal(s.id);
+                return `
+                  <button data-pick-sub="${s.id}" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border ${activeSubId === s.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">
+                    ${s.short} (${sc}%)
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold">${getSubjectById(activeSubId).icon} ${getSubjectById(activeSubId).name}</span>
+                <span class="text-sm font-bold tabular-nums ${subOk ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${subTotal} / 100</span>
+              </div>
+              ${progressBar(subTotal, subOk ? '--success' : '--warning')}
+              <div class="text-xs ${subOk ? 'text-[var(--success)]' : 'text-[var(--warning)]'} font-medium">
+                ${subOk ? '✓ حققت شرط الـ 60% ومؤهل لدخول امتحان الفرصة الأولى المجاني!' : `لسه ناقصك ${60 - subTotal} درجة للوصول لشرط الـ 60%.`}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${ASSESSMENT_WEIGHTS.map(w => `
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span>${w.label}</span>
+                    <span class="font-bold tabular-nums">${subData[w.key] || 0} / ${w.max}</span>
+                  </div>
+                  <input type="range" min="0" max="${w.max}" value="${subData[w.key] || 0}" data-assess-key="${w.key}" data-assess-sub="${activeSubId}" class="w-full" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.guideTab === 'score') {
+        content = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <h3 class="text-sm font-bold">محاكي مجموع الصف الثاني (من 400 درجة)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">مجموع البكالوريا المصرية = 600 درجة (400 في تانية + 200 في تالتة). وبتتحسب أعلى درجة من محاولاتك!</p>
+            <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-center space-y-1">
+              <div class="text-3xl font-bold tabular-nums text-[var(--primary)]">${simTotal} / 400</div>
+              <div class="text-xs text-[var(--muted-foreground)]">النسبة التقريبية: <strong class="text-[var(--foreground)] tabular-nums">${Math.round((simTotal / 400) * 1000) / 10}%</strong></div>
+            </div>
+            <div class="space-y-3">
+              ${[
+                { key: 'arabic', label: 'اللغة العربية' },
+                { key: 'lang1', label: 'اللغة الأجنبية الأولى' },
+                { key: 'history', label: 'التاريخ المصري' },
+                { key: 'elective', label: subjects[3].name },
+              ].map(item => `
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs">
+                    <span>${item.label}</span>
+                    <span class="font-bold tabular-nums">${state.scoreSim[item.key]} / 100</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="${state.scoreSim[item.key]}" data-sim-key="${item.key}" class="w-full" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        content = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 text-xs">
+            <h3 class="text-sm font-bold">النظام الرسمي للصف الثاني البكالوريا المصرية</h3>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">مسارك الحالي: ${track.name}</div>
+              <div class="text-[var(--muted-foreground)]">• مواد تالتة التخصصية: ${track.grade3}</div>
+              <div class="text-[var(--muted-foreground)]">• أمثلة الكليات: ${track.colleges}</div>
+              <div class="text-[var(--warning)] font-medium">• ${track.note}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">🎯 مواعيد ورسوم الامتحانات (فرصتان بالسنة)</div>
+              <div class="text-[var(--muted-foreground)]">• الفرصة الأولى: <strong>مايو</strong> — إجبارية ومجانية.</div>
+              <div class="text-[var(--muted-foreground)]">• الفرصة الثانية: <strong>يوليو</strong> — اختيارية بـ <strong>200 جنيه للمادة</strong>.</div>
+              <div class="text-[var(--muted-foreground)]">• تُحتسب <strong>أعلى درجة</strong> حصلت عليها بين المحاولات.</div>
+              <div class="text-[var(--muted-foreground)]">• مدة التقدم للامتحانات: حتى 4 أعوام دراسية.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">📝 شكل ورقة الامتحان (2026/2027)</div>
+              <div class="text-[var(--muted-foreground)]">• <strong>50%</strong> أسئلة اختيار من متعدد (MCQ)</div>
+              <div class="text-[var(--muted-foreground)]">• <strong>50%</strong> أسئلة مقالية تحليلية تقيس الفهم والاستنتاج</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">🔄 تغيير المسار في الصف الثالث</div>
+              <div class="text-[var(--muted-foreground)]">متاح، لكن يشترط دراسة مادة التخصص في الصف الثاني للمسار الجديد + مادتي الصف الثالث — عبء كبير، فاختار صح من دلوقتي!</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">📌 تنبيه المواعيد</div>
+              <div class="text-[var(--muted-foreground)]">القرار الوزاري حدد مايو/يوليو، بينما وردت مسودة مبكرة للخريطة الزمنية بتاريخ في يونيو — تابع جدول مدرستك وإعلان الوزارة الرسمي للتأكيد النهائي.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm font-bold">دليل وحاسبات البكالوريا المصرية</h2>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[
+              { id: 'assessments', label: 'شرط الـ 60%' },
+              { id: 'score', label: 'حاسبة الـ 400' },
+              { id: 'rules', label: 'قوانين النظام' },
+            ].map(t => `
+              <button data-guide-tab="${t.id}" class="py-2 rounded-xl text-xs font-medium border ${state.guideTab === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${t.label}</button>
+            `).join('')}
+          </div>
+        </section>
+        ${content}
+      `;
+    }
+
+    // =========================================================================
+    // مودال اختيار المسار
+    // =========================================================================
+    function renderTrackModal() {
+      const trackList = Object.values(TRACKS);
+      document.getElementById('track-options').innerHTML = trackList.map(t => `
+        <button data-pick-track="${t.id}" class="w-full text-right p-3 rounded-xl border transition-colors ${draftTrackId === t.id ? 'bg-[var(--primary)]/10 border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="text-base">${t.icon}</span>
+            <span>مسار ${t.name}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">${t.colleges}</div>
+        </button>
+      `).join('');
+
+      const selectedTrack = TRACKS[draftTrackId];
+      if (!selectedTrack.electives.some(e => e.id === draftElectiveId)) {
+        draftElectiveId = selectedTrack.electives[0].id;
+      }
+
+      document.getElementById('elective-section').innerHTML = `
+        <div class="text-xs font-bold">اختار مادة التخصص في تانية بكالوريا (واحدة فقط):</div>
+        <div class="grid grid-cols-2 gap-2">
+          ${selectedTrack.electives.map(e => `
+            <button data-pick-elec="${e.id}" class="p-2.5 rounded-xl border text-xs font-medium text-center ${draftElectiveId === e.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">
+              ${e.icon} ${e.name}
+            </button>
+          `).join('')}
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">${selectedTrack.note}</p>
+      `;
+
+      document.querySelectorAll('[data-pick-track]').forEach(btn => {
+        btn.onclick = () => {
+          draftTrackId = btn.dataset.pickTrack;
+          draftElectiveId = TRACKS[draftTrackId].electives[0].id;
+          renderTrackModal();
+        };
+      });
+      document.querySelectorAll('[data-pick-elec]').forEach(btn => {
+        btn.onclick = () => {
+          draftElectiveId = btn.dataset.pickElec;
+          renderTrackModal();
+        };
+      });
+    }
+
+    // =========================================================================
+    // الرندر الرئيسي وربط الأحداث
+    // =========================================================================
+    function render() {
+      const track = TRACKS[state.trackId];
+      const elec = getActiveSubjects()[3];
+      document.getElementById('header-subtitle').textContent = `مسار ${track.name} • ${elec.short}`;
+
+      const pendingCount = state.backlog.filter(b => !b.done).length;
+      const badge = document.getElementById('backlog-badge');
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition-colors relative ${active ? 'bg-[var(--primary)]/12 text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      const container = document.getElementById('main-content');
+      if (state.tab === 'home') container.innerHTML = renderHome();
+      else if (state.tab === 'study') container.innerHTML = renderStudy();
+      else if (state.tab === 'backlog') container.innerHTML = renderBacklog();
+      else if (state.tab === 'research') container.innerHTML = renderResearch();
+      else if (state.tab === 'guide') container.innerHTML = renderGuide();
+
+      bindScreenEvents();
+    }
+
+    function bindScreenEvents() {
+      document.querySelectorAll('[data-goto]').forEach(el => {
+        el.onclick = () => {
+          state.tab = el.dataset.goto;
+          saveState();
+          render();
+          document.getElementById('main-content').scrollTop = 0;
+        };
+      });
+
+      document.querySelectorAll('[data-open-subject]').forEach(el => {
+        el.onclick = () => {
+          state.selectedSubjectId = el.dataset.openSubject;
+          state.guideTab = 'assessments';
+          state.tab = 'guide';
+          saveState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-open-practice]').forEach(el => {
+        el.onclick = () => {
+          state.studySection = 'practice';
+          state.tab = 'study';
+          saveState();
+          render();
+          document.getElementById('main-content').scrollTop = 0;
+        };
+      });
+
+      document.querySelectorAll('[data-study-sec]').forEach(el => {
+        el.onclick = () => {
+          state.studySection = el.dataset.studySec;
+          saveState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-prac-sub]').forEach(el => {
+        el.onclick = () => {
+          state.practiceSubject = el.dataset.pracSub;
+          saveState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-prac-mode]').forEach(el => {
+        el.onclick = () => {
+          state.practiceMode = el.dataset.pracMode;
+          saveState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-pick-mcq]').forEach(el => {
+        el.onclick = () => {
+          const qid = el.dataset.pickMcq;
+          const idx = Number(el.dataset.optIdx);
+          state.mcqAnswers[qid] = idx;
+          saveState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-essay-draft]').forEach(el => {
+        el.oninput = () => {
+          state.essayDrafts[el.dataset.essayDraft] = el.value;
+          saveState();
+        };
+      });
+
+      document.querySelectorAll('[data-toggle-essay]').forEach(el => {
+        el.onclick = () => {
+          const qid = el.dataset.toggleEssay;
+          state.revealedEssays[qid] = !state.revealedEssays[qid];
+          saveState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-grade-essay]').forEach(el => {
+        el.onclick = () => {
+          state.essayScores[el.dataset.gradeEssay] = Number(el.dataset.gradeVal);
+          saveState();
+          showToast('تم حفظ تقييمك للسؤال المقالي ✓');
+          render();
+        };
+      });
+
+      // مهام المذاكرة
+      document.querySelectorAll('[data-toggle-task]').forEach(el => {
+        el.onchange = () => {
+          const t = state.tasks.find(x => x.id === el.dataset.toggleTask);
+          if (t) t.done = el.checked;
+          saveState();
+          render();
+        };
+      });
+      document.querySelectorAll('[data-del-task]').forEach(el => {
+        el.onclick = () => {
+          state.tasks = state.tasks.filter(x => x.id !== el.dataset.delTask);
+          saveState();
+          render();
+        };
+      });
+      document.querySelectorAll('[data-set-day]').forEach(el => {
+        el.onclick = () => { state.studyDay = el.dataset.setDay; saveState(); render(); };
+      });
+      document.querySelectorAll('[data-set-sfilter]').forEach(el => {
+        el.onclick = () => { state.studyFilter = el.dataset.setSfilter; saveState(); render(); };
+      });
+      const addTaskBtn = document.getElementById('btn-add-task');
+      if (addTaskBtn) {
+        addTaskBtn.onclick = () => {
+          const title = document.getElementById('new-task-title').value.trim();
+          if (!title) { showToast('اكتب عنوان المهمة الأول'); return; }
+          state.tasks.unshift({
+            id: 't_' + Date.now(),
+            title,
+            subjectId: document.getElementById('new-task-subject').value,
+            day: document.getElementById('new-task-day').value,
+            type: document.getElementById('new-task-type').value,
+            mins: 45,
+            done: false,
+          });
+          saveState();
+          showToast('تمت إضافة المهمة ✓');
+          render();
+        };
+      }
+
+      // التراكمات
+      const blDays = document.getElementById('backlog-days');
+      if (blDays) blDays.onchange = () => { state.backlogDays = Number(blDays.value) || 5; saveState(); };
+      const blHrs = document.getElementById('backlog-hours');
+      if (blHrs) blHrs.onchange = () => { state.backlogHoursPerDay = Number(blHrs.value) || 2; saveState(); };
+      const genBtn = document.getElementById('btn-gen-backlog');
+      if (genBtn) genBtn.onclick = generateBacklogPlan;
+      const clrBtn = document.getElementById('btn-clear-bplan');
+      if (clrBtn) clrBtn.onclick = () => { state.backlogPlan = []; saveState(); render(); };
+
+      const addBlBtn = document.getElementById('btn-add-bl');
+      if (addBlBtn) {
+        addBlBtn.onclick = () => {
+          const lesson = document.getElementById('new-bl-lesson').value.trim();
+          if (!lesson) { showToast('اكتب اسم الدرس المتراكم'); return; }
+          state.backlog.unshift({
+            id: 'b_' + Date.now(),
+            lesson,
+            subjectId: document.getElementById('new-bl-subject').value,
+            hours: Number(document.getElementById('new-bl-hours').value) || 1.5,
+            priority: document.getElementById('new-bl-priority').value,
+            done: false,
+          });
+          saveState();
+          showToast('تمت إضافة الدرس المتراكم');
+          render();
+        };
+      }
+      document.querySelectorAll('[data-toggle-backlog]').forEach(el => {
+        el.onchange = () => {
+          const b = state.backlog.find(x => x.id === el.dataset.toggleBacklog);
+          if (b) b.done = el.checked;
+          saveState();
+          render();
+        };
+      });
+      document.querySelectorAll('[data-del-backlog]').forEach(el => {
+        el.onclick = () => {
+          const id = el.dataset.delBacklog;
+          state.backlog = state.backlog.filter(x => x.id !== id);
+          state.backlogPlan = state.backlogPlan.map(d => ({ ...d, items: d.items.filter(it => it.id !== id) })).filter(d => d.items.length);
+          saveState();
+          render();
+        };
+      });
+
+      // المشروع البحثي
+      document.querySelectorAll('[data-research-tab]').forEach(el => {
+        el.onclick = () => { state.researchTab = el.dataset.researchTab; saveState(); render(); };
+      });
+      document.querySelectorAll('[data-toggle-phase]').forEach(el => {
+        el.onchange = () => {
+          const id = Number(el.dataset.togglePhase);
+          if (el.checked && !state.researchPhasesDone.includes(id)) state.researchPhasesDone.push(id);
+          if (!el.checked) state.researchPhasesDone = state.researchPhasesDone.filter(x => x !== id);
+          saveState();
+          render();
+        };
+      });
+      const rqInput = document.getElementById('research-q-input');
+      if (rqInput) rqInput.oninput = () => { state.researchQuestion = rqInput.value; saveState(); };
+      document.querySelectorAll('[data-word-sec]').forEach(el => {
+        el.onchange = () => {
+          state.reportWordCounts[el.dataset.wordSec] = Math.max(0, Number(el.value) || 0);
+          saveState();
+          render();
+        };
+      });
+      const addAiBtn = document.getElementById('btn-add-ai');
+      if (addAiBtn) {
+        addAiBtn.onclick = () => {
+          const tool = document.getElementById('ai-tool').value.trim();
+          const purpose = document.getElementById('ai-purpose').value.trim();
+          const verified = document.getElementById('ai-verify').value.trim();
+          if (!tool || !purpose) { showToast('اكتب اسم الأداة والغرض'); return; }
+          state.aiLog.push({ id: 'ai_' + Date.now(), tool, purpose, verified: verified || 'تمت المراجعة يدويًا' });
+          saveState();
+          showToast('تمت الإضافة لسجل الإفصاح ✓');
+          render();
+        };
+      }
+
+      // الدليل وحاسبة الـ 60%
+      document.querySelectorAll('[data-guide-tab]').forEach(el => {
+        el.onclick = () => { state.guideTab = el.dataset.guideTab; saveState(); render(); };
+      });
+      document.querySelectorAll('[data-pick-sub]').forEach(el => {
+        el.onclick = () => { state.selectedSubjectId = el.dataset.pickSub; saveState(); render(); };
+      });
+      document.querySelectorAll('[data-assess-key]').forEach(el => {
+        el.oninput = () => {
+          const sub = el.dataset.assessSub;
+          const key = el.dataset.assessKey;
+          if (!state.assessments[sub]) state.assessments[sub] = defaultAssessments();
+          state.assessments[sub][key] = Number(el.value);
+          saveState();
+          render();
+        };
+      });
+      document.querySelectorAll('[data-sim-key]').forEach(el => {
+        el.oninput = () => {
+          state.scoreSim[el.dataset.simKey] = Number(el.value);
+          saveState();
+          render();
+        };
+      });
+    }
+
+    // التنقل السفلي
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.tab = btn.dataset.tab;
+        saveState();
+        render();
+        document.getElementById('main-content').scrollTop = 0;
+      };
+    });
+
+    // مودال المسار
+    document.getElementById('btn-change-track').onclick = () => {
+      draftTrackId = state.trackId;
+      draftElectiveId = state.electiveId;
+      renderTrackModal();
+      document.getElementById('track-modal').classList.remove('hidden');
+    };
+    document.getElementById('btn-close-track').onclick = () => {
+      document.getElementById('track-modal').classList.add('hidden');
+    };
+    document.getElementById('btn-save-track').onclick = () => {
+      const changed = draftTrackId !== state.trackId || draftElectiveId !== state.electiveId;
+      state.trackId = draftTrackId;
+      state.electiveId = draftElectiveId;
+      state.selectedSubjectId = 'arabic';
+      if (changed) {
+        state.tasks = buildStarterTasks(state.trackId, state.electiveId);
+      }
+      saveState();
+      document.getElementById('track-modal').classList.add('hidden');
+      showToast(`تم التحديث إلى مسار ${TRACKS[state.trackId].name} ✓`);
+      render();
+    };
+
+    // مودال بومودورو
+    document.getElementById('btn-pomodoro').onclick = () => {
+      syncPomoUI();
+      document.getElementById('pomo-modal').classList.remove('hidden');
+    };
+    document.getElementById('btn-close-pomo').onclick = () => {
+      document.getElementById('pomo-modal').classList.add('hidden');
+    };
+    document.getElementById('btn-pomo-toggle').onclick = togglePomo;
+    document.getElementById('btn-pomo-reset').onclick = () => {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoRemaining = pomoTotal;
+      syncPomoUI();
+    };
+    document.querySelectorAll('[data-pomo-mode]').forEach(btn => {
+      btn.onclick = () => {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        pomoTotal = Number(btn.dataset.pomoMode) * 60;
+        pomoRemaining = pomoTotal;
+        syncPomoUI();
+      };
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    // بدء التشغيل
+    syncPomoUI();
+    render();
+  </script>
+</body>
+</html>

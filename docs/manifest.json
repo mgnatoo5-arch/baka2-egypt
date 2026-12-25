@@ -1,0 +1,21 @@
+{
+  "name": "بكا ٢ — البكالوريا المصرية",
+  "short_name": "بكا ٢",
+  "description": "رفيقك في الصف الثاني البكالوريا المصرية: خطط مذاكرة، لمّ التراكمات، المشروع البحثي، بنك 50/50، وحاسبة شرط الـ 60%.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0B1120",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

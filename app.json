@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "بكا ٢ — البكالوريا المصرية",
+    "slug": "baka2-egypt",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "eg.baka2.app",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "ar"
+      }
+    },
+    "android": {
+      "package": "eg.baka2.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#1E3A8A"
+      }
+    },
+    "extra": {
+      "curriculum": "Egyptian Baccalaureate Grade 2 (2026/2027)",
+      "rtl": true
+    }
+  }
+}
